@@ -83,7 +83,7 @@ class PaymentPage extends Component
         //check if transaction has RRR already;
         if ($rrr){
             if (!empty($rrr->rrr)) {
-                $remitaUrl = config('remita.redirect_url') . "/remita/onepage/biller/$rrr->rrr/payment.spa";
+                $remitaUrl = config('remita.redirect_url') . "/pay/pay-rrr";
                 $status = true;
                 $this->remitaDetails = ["status" => $status, 'RRR' => $rrr->rrr, 'url' => $remitaUrl];
 

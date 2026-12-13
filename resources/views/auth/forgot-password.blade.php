@@ -32,6 +32,24 @@
                                         @enderror
                                         <input type="email" name="email" class="form-control form-control-lg" placeholder="Email" aria-label="Email">
                                     </div>
+                                    {{-- Captcha --}}
+                                    <div class="form-group">
+
+                                        <label class="font-weight-bold">
+                                            Verification
+                                        </label>
+
+                                        <div class="captcha-wrapper">
+                                            {!! app('captcha')->display() !!}
+                                        </div>
+
+                                        @error('g-recaptcha-response')
+                                        <small class="text-danger d-block mt-2">
+                                            {{ $message }}
+                                        </small>
+                                        @enderror
+
+                                    </div>
 
                                     <div class="text-center">
                                         <button type="submit" class="btn btn-lg bg-gradient-primary btn-lg w-100 mt-4 mb-0">Reset</button>
