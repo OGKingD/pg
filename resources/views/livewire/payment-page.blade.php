@@ -205,11 +205,12 @@
                             </span>
 
                                         <h6> OR </h6>
-                                        <a href="javascript:" class="btn btn-outline-dark mb-2 px-5 up" id="rrrLink">
+                                        <span class="badge badge-lg d-block bg-gradient-dark mb-2 up" role="button"
+                                              onclick="goToRemita('rrr')">
                                             <i class="fas fa-rocket"></i>
-                                            Go to Remita
+                                                Go to REMITA
                                             <i class="fas fa-rocket"></i>
-                                        </a>
+                                        </span>
                                     </div>
 
                                 </div>
@@ -985,9 +986,9 @@
                 if (result.status === true) {
 
                     document.getElementById('genRRRstep2').style.display = "block";
-                    let rrr = document.getElementById('rrr');
-                    rrr.innerText = result.RRR;
-                    document.getElementById('rrrLink').setAttribute('href', result.url)
+                    // let rrr = document.getElementById('rrr');
+                    // rrr.innerText = result.RRR;
+                    // document.getElementById('rrrLink').setAttribute('href', result.url)
 
                     salert('RRR GENERATED SUCCESSFULLY', 'success', 'success');
 
@@ -1000,6 +1001,112 @@
 
 
             })
+
+            async function goToRemita(elementId) {
+                const element = document.getElementById(elementId);
+
+                if (!element) {
+                    console.error(`Element with ID "${elementId}" not found.`);
+
+                    Swal.fire({
+                        title: 'Error',
+                        text: 'RRR element could not be found.',
+                        icon: 'error'
+                    });
+
+                    return;
+                }
+
+                const text = element.value || element.innerText || element.textContent || '';
+
+                if (!text.trim()) {
+                    Swal.fire({
+                        title: 'Error',
+                        text: 'RRR is empty.',
+                        icon: 'error'
+                    });
+
+                    return;
+                }
+
+                try {
+                    await copyToClipboard(text);
+
+                    // Show loading message
+                    Swal.fire({
+                        title: 'RRR Copied! ✓',
+                        html: `
+        <p>
+            Your RRR has been copied successfully.
+        </p>
+        <p>
+            <strong>Next:</strong> When Remita opens, paste your RRR into the payment field and continue.
+        </p>
+        <p class="text-muted">
+            Redirecting you to Remita...
+        </p>
+        <span class="spinner-border spinner-border-lg text-primary"></span>
+    `,
+                        icon: 'info',
+                        showCancelButton: true,
+                        confirmButtonColor: '#3085d6',
+                        cancelButtonColor: 'rgba(226,24,24,0.83)',
+                        confirmButtonText: 'Yes, Proceed!',
+                        allowEscapeKey: false,
+                        allowOutsideClick: false,
+                        allowEnterKey: false,
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+
+                            let htmlMessage = '<span class="spinner-border spinner-border-lg text-primary"></span>\n';
+                            salert('Redirecting. Please Wait!','','info',false,false,false,false,htmlMessage);
+                            let result = @this.remitaDetails;
+                            window.location.href =  result.url;
+
+                        }
+                    });
+
+
+                } catch (error) {
+                    console.error('Copy failed:', error);
+
+                    Swal.fire({
+                        title: 'Oops!',
+                        text: 'Unable to copy the RRR. Please try again.',
+                        icon: 'error'
+                    });
+                }
+            }
+
+
+            async function copyToClipboard(text) {
+                // Modern Clipboard API
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                    return;
+                }
+
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-999999px';
+                textArea.style.top = '-999999px';
+
+                document.body.appendChild(textArea);
+
+                textArea.focus();
+                textArea.select();
+
+                const successful = document.execCommand('copy');
+
+                document.body.removeChild(textArea);
+
+                if (!successful) {
+                    throw new Error('Copy command failed');
+                }
+            }
 
 
             function generateVirtualACC() {

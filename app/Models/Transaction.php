@@ -793,7 +793,7 @@ class Transaction extends Model
 
         }
         if ($gateway_id === 2){
-            $merchant_service_charge_amount += $this->bankTransferServiceChargeComputation();
+            (float)$merchant_service_charge_amount += $this->bankTransferServiceChargeComputation();
         }
         return ["total" => $transactionTotal, "charge" => $gateway_charge,
             'merchant_service_charge' => $merchant_service_charge,
